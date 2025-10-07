@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
-import { Inter, Space_Mono } from "next/font/google";
+import { Inter, Space_Grotesk, Space_Mono } from "next/font/google";
 import "./globals.css";
 import { Starfield } from "@/components/ui/Starfield";
 
 const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-body",
+  display: "swap",
 });
 
-const spaceMono = Space_Mono({
-  weight: ["400", "700"],
+// Display font for headings, hero text, mission names
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  variable: "--font-space-mono",
+  variable: "--font-display",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -26,8 +28,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${spaceMono.variable}`}>
-      <body className="font-sans antialiased">
+    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
+      <body className="font-family-body antialiased">
         <Starfield />
         <div className="relative z-10">{children}</div>
       </body>
