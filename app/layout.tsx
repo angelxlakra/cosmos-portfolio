@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { Starfield } from "@/components/ui/Starfield";
+import PlausibleProvider from "next-plausible";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -29,10 +30,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
-      <body className="font-family-body antialiased">
-        <Starfield />
-        <div className="relative z-10">{children}</div>
-      </body>
+      <PlausibleProvider domain="cosmos-portfolio-delta.vercel.app">
+        <body className="font-family-body antialiased">
+          <Starfield />
+          <div className="relative z-10">{children}</div>
+        </body>
+      </PlausibleProvider>
     </html>
   );
 }
