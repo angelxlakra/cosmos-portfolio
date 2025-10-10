@@ -1,13 +1,3 @@
-import Link from "next/link";
-import {
-  ArrowRight,
-  Rocket,
-  Sparkles,
-  Lock,
-  Zap,
-  CircuitBoard,
-  Radio,
-} from "lucide-react";
 import HeroSection from "@/components/sections/HeroSection";
 import MissionsSection from "@/components/sections/MissionsSection";
 import ContactSection from "@/components/sections/ContactSection";
@@ -22,16 +12,9 @@ export const metadata = {
 export default function Home() {
   return (
     <main className="relative min-h-screen">
-      {/* Hero Section */}
       <HeroSection />
-
-      {/* Missions Section */}
       <MissionsSection />
-
-      {/* Communications Section (Contact) */}
       <ContactSection />
-
-      {/* Footer */}
       <Footer />
     </main>
   );
